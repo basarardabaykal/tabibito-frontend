@@ -32,7 +32,7 @@ function Login() {
           ></Input>
         </div>
         <Button onClick={handleLoginButtonClick}>Login</Button>
-        <a href="/" className="mt-12 underline font-bold">
+        <a href="/signup" className="mt-12 underline font-bold">
           Create an account
         </a>
       </Card>
