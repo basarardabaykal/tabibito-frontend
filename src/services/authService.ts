@@ -3,7 +3,7 @@ import { api } from "./api";
 
 export async function login(loginRequest: LoginRequest) {
   const formData = new URLSearchParams();
-  formData.append("username", loginRequest.username);
+  formData.append("username", loginRequest.email);
   formData.append("password", loginRequest.password);
 
   const response = await api.post("/login", formData, {

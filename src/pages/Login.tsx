@@ -3,11 +3,11 @@ import { useState } from "react";
 import { login } from "../services/authService";
 
 function Login() {
-  const [username, setUsername] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
   const handleLoginButtonClick = async () => {
-    const response = await login({ username: username, password: password });
+    const response = await login({ email: email, password: password });
     localStorage.setItem("access_token", response.access_token);
   };
 
@@ -19,8 +19,8 @@ function Login() {
           <p>Email:</p>
           <Input
             type="email"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           ></Input>
         </div>
         <div className="mb-4">
