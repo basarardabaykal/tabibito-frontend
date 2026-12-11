@@ -1,14 +1,16 @@
 import { Button, Card, Input } from "pixel-retroui";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import { login } from "../services/authService";
 
 function Login() {
+  const authContext = useAuth();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
   const handleLoginButtonClick = async () => {
     const response = await login({ email: email, password: password });
-    localStorage.setItem("access_token", response.access_token);
+    authContext?.login(response.access_token);
   };
 
   return (
