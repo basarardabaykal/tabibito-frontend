@@ -1,5 +1,6 @@
 import { Button } from "pixel-retroui";
 import { Outlet, useNavigate } from "react-router-dom";
+import github from "../assets/github.svg";
 import kasane from "../assets/kasane.gif";
 import kaworu from "../assets/kaworu.gif";
 import len from "../assets/len.gif";
@@ -41,6 +42,13 @@ function Layout() {
           <Button onClick={handleLoginButtonClick}>Login</Button>
         )}
       </div>
+      <a
+        href="https://github.com/basarardabaykal/tabibito-backend"
+        target="_blank"
+        className="fixed top-1/10 right-28 "
+      >
+        <img src={github} alt="" className="w-12" />
+      </a>
       <main className="flex-1 overflow-y-auto mx-auto w-3/5 bg-white scrollbar-none rounded-xl mt-16">
         <Outlet />
       </main>
