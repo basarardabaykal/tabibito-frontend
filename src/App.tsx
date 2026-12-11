@@ -3,6 +3,7 @@ import "./App.css";
 import Layout from "./components/Layout";
 import Entry from "./pages/Entry";
 import Homepage from "./pages/Homepage";
+import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Homepage />} />
+          <Route path="/login" element={<Login />}></Route>
           <Route path="/:id" element={<Entry />}></Route>
           <Route path="*" element={<NotFound />}></Route>
         </Route>
