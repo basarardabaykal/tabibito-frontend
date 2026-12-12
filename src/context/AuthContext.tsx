@@ -1,8 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, type ReactNode } from "react";
+import type { User } from "../models/User";
+import { readCurrentUser } from "../services/userService";
 
 interface AuthContextType {
   isAuthenticated: boolean;
+  user: User | undefined;
   login: (token: string) => void;
   logout: () => void;
 }
@@ -32,19 +35,23 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     return isTokenValid(localStorage.getItem("access_token"));
   });
+  const [user, setUser] = useState<User | undefined>();
 
-  const login = (token: string) => {
+  const login = async (token: string) => {
     localStorage.setItem("access_token", token);
     setIsAuthenticated(true);
+    const data = await readCurrentUser();
+    setUser({ email: data.email, role: data.role });
   };
 
   const logout = () => {
     localStorage.removeItem("access_token");
     setIsAuthenticated(false);
+    setUser(undefined);
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, login, logout, user }}>
       {children}
     </AuthContext.Provider>
   );
