@@ -7,7 +7,7 @@ export async function readEntries() {
 }
 
 export async function readEntry(id: string) {
-  const response = await api.get(`/entry/${id}`);
+  const response = await api.get(`/entries/${id}`);
   return response.data.data;
 }
 
