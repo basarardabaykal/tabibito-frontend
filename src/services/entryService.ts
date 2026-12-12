@@ -7,10 +7,15 @@ export async function readEntries() {
 }
 
 export async function readEntry(id: string) {
-  const response = await api.get(`/entry/${id}`);
+  const response = await api.get(`/entries/${id}`);
   return response.data.data;
 }
 
 export async function createEntry(new_entry: NewEntry) {
-  await api.post("/entry", new_entry);
+  const token = localStorage.getItem("access_token");
+  await api.post("/entry", new_entry, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 }

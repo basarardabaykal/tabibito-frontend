@@ -1,10 +1,12 @@
 import { Button, Input, Popup, TextArea } from "pixel-retroui";
 import { useEffect, useState } from "react";
 import BlogCard from "../components/BlogCard";
+import { useAuth } from "../context/AuthContext";
 import type { Entry } from "../models/Entry";
 import { createEntry, readEntries } from "../services/entryService";
 
 function Homepage() {
+  const authContext = useAuth();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [isCreateWindowOpen, setIsCreateWindowOpen] = useState<boolean>(false);
   const [newEntryTitle, setNewEntryTitle] = useState<string>("");
@@ -25,7 +27,6 @@ function Homepage() {
   useEffect(() => {
     const fetchEntries = async () => {
       const response = await readEntries();
-      console.log(response);
       setEntries(response.data);
     };
     fetchEntries();
@@ -33,7 +34,9 @@ function Homepage() {
 
   return (
     <div className="p-12 flex flex-col items-center">
-      <Button onClick={handleCreateWindowClick}>Create New Entry</Button>
+      {authContext?.user?.role == "admin" && (
+        <Button onClick={handleCreateWindowClick}>Create New Entry</Button>
+      )}
       <Popup isOpen={isCreateWindowOpen} onClose={handleCreateWindowClick}>
         <div className="mb-4">
           <p>Title:</p>
