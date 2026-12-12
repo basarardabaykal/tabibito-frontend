@@ -1,5 +1,11 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import type { User } from "../models/User";
 import { readCurrentUser } from "../services/userService";
 
@@ -49,6 +55,14 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     setIsAuthenticated(false);
     setUser(undefined);
   };
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const data = await readCurrentUser();
+      setUser({ email: data.email, role: data.role });
+    };
+    fetchUser();
+  }, [isAuthenticated]);
 
   return (
     <AuthContext.Provider value={{ isAuthenticated, login, logout, user }}>
