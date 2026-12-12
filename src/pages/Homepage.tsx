@@ -27,7 +27,6 @@ function Homepage() {
   useEffect(() => {
     const fetchEntries = async () => {
       const response = await readEntries();
-      console.log(response);
       setEntries(response.data);
     };
     fetchEntries();
