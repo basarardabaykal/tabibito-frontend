@@ -12,5 +12,10 @@ export async function readEntry(id: string) {
 }
 
 export async function createEntry(new_entry: NewEntry) {
-  await api.post("/entry", new_entry);
+  const token = localStorage.getItem("access_token");
+  await api.post("/entry", new_entry, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 }
