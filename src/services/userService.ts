@@ -1,3 +1,5 @@
+import axios from "axios";
+import toast from "react-hot-toast";
 import type { NewUser } from "../models/User";
 import { api } from "./api";
 
@@ -6,7 +8,9 @@ export async function createUser(newUser: NewUser) {
     const response = await api.post("/users", newUser);
     return response.data;
   } catch (error) {
-    console.log(error);
+    if (axios.isAxiosError(error)) {
+      toast.error(error.response?.data.detail);
+    }
     return undefined;
   }
 }
@@ -21,7 +25,9 @@ export async function readCurrentUser() {
     });
     return response.data;
   } catch (error) {
-    console.log(error);
+    if (axios.isAxiosError(error)) {
+      toast.error(error.response?.data.detail);
+    }
     return undefined;
   }
 }

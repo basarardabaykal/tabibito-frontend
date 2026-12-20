@@ -1,3 +1,4 @@
+import { Toaster } from "react-hot-toast";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import Layout from "./components/Layout";
@@ -10,6 +11,7 @@ import Signup from "./pages/Signup";
 function App() {
   return (
     <>
+      <Toaster position="top-right"></Toaster>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Homepage />} />
