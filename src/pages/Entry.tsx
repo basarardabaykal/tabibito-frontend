@@ -7,7 +7,7 @@ import NotFound from "./NotFound";
 
 function Entry() {
   const params = useParams();
-  const [entry, setEntry] = useState<EntryModel>();
+  const [entry, setEntry] = useState<EntryModel | undefined>();
 
   useEffect(() => {
     const fetchEntry = async () => {
